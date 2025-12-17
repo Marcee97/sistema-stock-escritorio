@@ -1,0 +1,14 @@
+appId: com.appbike.desktop
+productName: AppBike
+directories:
+  output: dist
+files:
+  - "**/*"
+win:
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true

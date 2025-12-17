@@ -1,0 +1,7 @@
+.menu{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    padding: 1em 1em;
+    font-family: sans-serif;
+}

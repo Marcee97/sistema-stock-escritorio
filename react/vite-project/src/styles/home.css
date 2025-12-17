@@ -1,0 +1,178 @@
+.home {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0.2em;
+  display: flex;
+  gap: 1em;
+}
+
+.cont-home {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+  gap: 1em;
+}
+
+.articles-home {
+  width: 50%;
+  border-radius: 30px;
+  padding: 2em 0.7em;
+  background-color: #474747;
+  max-height: 50vh;
+  height: max-content;
+  box-shadow: 9px 9px 19px 9px #000;
+  font-size: 1.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.articles-home-total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.articles-home-reservas{
+ width: 50%;
+  border-radius: 30px;
+  padding: 2em 0.7em;
+  background-color: #474747;
+  max-height: 7em;
+  box-shadow: 9px 9px 19px 9px #000;
+  font-size: 1.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+   transition: max-height 0.5s ease, opacity 0.3s ease;
+}
+.active {
+  width: 50%;
+  border-radius: 30px;
+  padding: 2em 0.7em;
+  background-color: #474747;
+   max-height: 24em;
+ transition: max-height 0.5s ease, opacity 0.3s ease;
+  box-shadow: 9px 9px 19px 9px #000;
+  font-size: 1.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+
+
+
+
+
+.btn-home-reserva {
+  font-size: 0.7em;
+  padding: 1em 2em;
+  border-radius: 105px;
+  border: 1px solid #8a8a8a;
+  font-weight: bold;
+  background-color: #474747;
+  color: #e0e0e0;
+  margin-top: 3px;
+}
+.btn-home-reserva:hover {
+  background-color: #6b6b6b;
+}
+
+.btn-home-registro{
+   font-size: 0.7em;
+  padding: 0em 2em;
+  border-radius: 105px;
+  border: none;
+  max-height: 0;
+  overflow: hidden;
+  font-weight: bold;
+  background-color: #474747;
+  color: #e0e0e0;
+  margin-top: 3px;
+  transition: height 0.5s ease, padding 0.5s ease;
+
+}
+.active-btn-registro{
+  font-size: 0.7em;
+  padding: 1em 2em;
+  border-radius: 105px;
+  border: 1px solid #8a8a8a;
+  font-weight: bold;
+  background-color: #474747;
+  color: #e0e0e0;
+  overflow: hidden;
+  margin-top: 3px;
+  max-height: 6em;
+  transition: height 0.5s ease, padding 0.5s ease;
+}
+.cabecera-reservas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.5em;
+  gap: 0.7em;
+}
+.cont-inputs-reservas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  margin: auto;
+  gap: 0.8em;
+  width: 100%;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.3s ease;
+  max-height: max-content;
+}
+
+.active-inputs-reservas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  margin: auto;
+  gap: 0.8em;
+  width: 0%;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.3s ease;
+  max-height: max-content;
+}
+
+
+.input-reservas {
+  border-radius: 9px;
+  padding: 0.6em;
+  font-size: 0.9em;
+  background-color: #474747;
+  color: #fff;
+  border: 1px solid #8a8a8a;
+}
+
+.articles-historial {
+  border-radius: 30px;
+  min-height: 60vh;
+  max-height: 21vh;
+  width: 50%;
+  padding: 2em .5em;
+  font-size: 1.2em;
+  background-color: #1b1b1b;
+  box-shadow: 4px 12px 19px 9px #000;
+}
+
+.cont-item-ventas{
+  outline: 1px solid rgb(133, 133, 133);
+  border-radius: 8px;
+  padding: .2em;
+  width: 100%;
+}
+
+.historial-ventas {
+  font-size: 0.9em;
+  padding: 2em 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  height: 90%;
+  justify-content: start;
+  align-items: start;
+  font-size: 1em;
+}
