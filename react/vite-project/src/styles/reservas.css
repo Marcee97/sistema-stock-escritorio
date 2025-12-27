@@ -1,0 +1,54 @@
+
+.articles-historial {
+  border-radius: 30px;
+  min-height: 60vh;
+  max-height: 65vh;
+  width: 50%;
+  padding: 1em .5em;
+  font-size: 1.2em;
+  background-color: #1b1b1b;
+  box-shadow: 4px 12px 19px 9px #000;
+}
+
+.cont-item-ventas{
+  border: 1px solid rgb(2, 2, 2);
+   max-height:70px ;
+  overflow: hidden;
+  transition: .2s all ease-in-out;
+}
+.cont-detalles-reserva{
+  display: flex;
+  flex-direction: column;
+  gap: .5em;
+  margin-top: 10px
+}
+
+.subtitle-modelo{
+  color: rgb(158, 158, 158);
+}
+
+.item-active{
+  border: 1px solid #ffffff;
+  max-height:150px ;
+  overflow: hidden;
+  transition: .2s all ease-in-out;
+}
+
+.cont-botones-inferiores-reservas{
+  padding: .6em 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2em;
+}
+
+.item-ventas-cabecera{
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-ventas-cabecera{
+  background-color: transparent;
+  border: none;
+  color: #fff;
+  margin-bottom: 4px;
+}

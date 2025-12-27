@@ -5,7 +5,7 @@ export const Menu = () => {
   return (
     <nav className="menu">
       <FiMenu size={45} />
-      <h1>RioIV-Bikes</h1>
+      <h1>Modelo</h1>
     </nav>
   );
 };

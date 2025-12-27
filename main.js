@@ -54,3 +54,7 @@ ipcMain.handle("add-bici", (event, data) => {
   console.log(result);
   return { success: true, id: result.lastInsertRowId, nombre, apellido, modelo, sena };
 });
+
+ipcMain.handle("remove-bici", ()=> {
+  console.log("borarr elemento en back")
+})

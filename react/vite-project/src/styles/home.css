@@ -15,7 +15,7 @@
 .articles-home {
   width: 50%;
   border-radius: 30px;
-  padding: 2em 0.7em;
+  padding: 1.5em 0.7em;
   background-color: #474747;
   max-height: 50vh;
   height: max-content;
@@ -35,9 +35,9 @@
 .articles-home-reservas{
  width: 50%;
   border-radius: 30px;
-  padding: 2em 0.7em;
+  padding: .5em 0.7em;
   background-color: #474747;
-  max-height: 7em;
+  max-height: 5.5em;
   box-shadow: 9px 9px 19px 9px #000;
   font-size: 1.2em;
   display: flex;
@@ -48,9 +48,9 @@
 .active {
   width: 50%;
   border-radius: 30px;
-  padding: 2em 0.7em;
+  padding: .5em 0.7em;
   background-color: #474747;
-   max-height: 24em;
+   max-height: 22em;
  transition: max-height 0.5s ease, opacity 0.3s ease;
   box-shadow: 9px 9px 19px 9px #000;
   font-size: 1.2em;
@@ -147,22 +147,14 @@
   border: 1px solid #8a8a8a;
 }
 
-.articles-historial {
-  border-radius: 30px;
-  min-height: 60vh;
-  max-height: 21vh;
-  width: 50%;
-  padding: 2em .5em;
-  font-size: 1.2em;
-  background-color: #1b1b1b;
-  box-shadow: 4px 12px 19px 9px #000;
-}
+
 
 .cont-item-ventas{
   outline: 1px solid rgb(133, 133, 133);
   border-radius: 8px;
   padding: .2em;
   width: 100%;
+  padding: .5em;
 }
 
 .historial-ventas {
