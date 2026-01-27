@@ -1,9 +1,6 @@
 const { app, BrowserWindow, ipcMain } = require("electron");
 const Database = require("better-sqlite3");
 const path = require("path");
-
-let db; // 🔥 IMPORTANTE
-
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 1500,
@@ -20,13 +17,14 @@ const createWindow = () => {
   if (isDev) {
     win.loadURL("http://localhost:5173");
   } else {
-    const indexPath = path.join(__dirname, "react", "vite-project", "dist", "index.html");
+    const indexPath = path.join(process.resourcesPath, "app", "react", "vite-project", "dist", "index.html");
     win.loadFile(indexPath);
   }
 };
 
+let db;
+
 app.whenReady().then(() => {
-  // 📁 Base en carpeta correcta para app instalada
   const userDataPath = app.getPath("userData");
   const dbPath = path.join(userDataPath, "bicis.sqlite");
 
@@ -45,30 +43,25 @@ app.whenReady().then(() => {
   createWindow();
 });
 
+
 ipcMain.handle("get-bicis", () => {
-  return db.prepare("SELECT * FROM registro").all();
+  const stmt = db.prepare("SELECT * FROM registro").all();
+  console.log(stmt);
+  return stmt;
 });
 
 ipcMain.handle("add-bici", (event, data) => {
+  console.log(data)
   const { nombre, apellido, modelo, sena } = data;
-
   const stmt = db.prepare(
     "INSERT INTO registro (nombre, apellido, modelo, sena) VALUES (?, ?, ?, ?)"
   );
-
   const result = stmt.run(nombre, apellido, modelo, sena);
-
-  return {
-    success: true,
-    id: result.lastInsertRowId,
-    nombre,
-    apellido,
-    modelo,
-    sena,
-  };
+  console.log(result);
+  return { success: true, id: result.lastInsertRowId, nombre, apellido, modelo, sena };
 });
 
-ipcMain.handle("remove-bici", (event, id) => {
-  db.prepare("DELETE FROM registro WHERE id = ?").run(id);
-  return { success: true };
-});
+ipcMain.handle("remove-bici", (event, id)=> {
+  const result =  db.prepare("DELETE FROM registro WHERE id = ?").run(id)
+  console.log("borarr elemento en back", result)
+})
