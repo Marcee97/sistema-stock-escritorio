@@ -12,34 +12,29 @@ const createWindow = () => {
       nodeIntegration: false,
     },
   });
+  // Load posible problema de direccion a HTML
 
-  const isDev = !app.isPackaged;
+  // win.loadURL("http://localhost:5173");
 
-  if (isDev) {
-    win.loadURL("http://localhost:5173");
-    win.webContents.openDevTools(); // opcional pero útil
-  } else {
-    const indexPath = path.join(app.getAppPath(), "react", "vite-project", "dist", "index.html");
-    win.loadFile(indexPath);
-  }
+  const indexPath = path.join(__dirname, 'react','vite-project', 'dist', 'index.html')
+  win.loadFile(indexPath)
 };
-app.whenReady().then(() => {
-  const dbPath = path.join(app.getPath("userData"), "bicis.sqlite");
-  db = new Database(dbPath);
 
-  db.prepare(`
-    CREATE TABLE IF NOT EXISTS registro (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      nombre TEXT,
-      apellido TEXT,
-      modelo TEXT,
-      sena INTEGER
-    )
-  `).run();
+const userDataPath = app.getPath("userData");
+const dbPath = path.join(userDataPath, "bicis.sqlite");
+
+  db.prepare(
+    `CREATE TABLE IF NOT EXISTS registro (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT,
+    apellido TEXT,
+    modelo TEXT,
+    sena INTEGER
+    )`
+  ).run();
 
   createWindow();
 });
-
 
 ipcMain.handle("get-bicis", () => {
   const stmt = db.prepare("SELECT * FROM registro").all();
