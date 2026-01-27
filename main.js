@@ -2,6 +2,14 @@ const { app, BrowserWindow, ipcMain } = require("electron");
 const Database = require("better-sqlite3");
 const path = require("path");
 
+
+process.on("uncaughtException", (error) => {
+  const fs = require("fs");
+  const path = require("path");
+  const logPath = path.join(require("electron").app.getPath("desktop"), "error-electron.txt");
+  fs.writeFileSync(logPath, error.stack || error.toString());
+});
+
 let db;
 
 const createWindow = () => {
@@ -20,10 +28,11 @@ const createWindow = () => {
   if (isDev) {
     win.loadURL("http://localhost:5173");
   } else {
-    const indexPath = path.join(__dirname, "react", "vite-project", "dist", "index.html");
+    const indexPath = path.join(app.getAppPath(), "react", "vite-project", "dist", "index.html");
     win.loadFile(indexPath);
   }
 };
+
 
 app.whenReady().then(() => {
   const userDataPath = app.getPath("userData");
