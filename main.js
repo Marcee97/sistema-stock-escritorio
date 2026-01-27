@@ -55,6 +55,7 @@ ipcMain.handle("add-bici", (event, data) => {
   return { success: true, id: result.lastInsertRowId, nombre, apellido, modelo, sena };
 });
 
-ipcMain.handle("remove-bici", ()=> {
-  console.log("borarr elemento en back")
+ipcMain.handle("remove-bici", (event, id)=> {
+  const result =  db.prepare("DELETE FROM registro WHERE id = ?").run(id)
+  console.log("borarr elemento en back", result)
 })
