@@ -5,16 +5,12 @@ import "../styles/home.css";
 import { useAppContext } from "../context/UseAppContext.jsx";
 export const Home = () => {
 
-const {theme} = useAppContext();
+const {theme, setApellido,setNombre,setModelo, setOnReservas, onReservas,nombre, apellido, modelo,sena, setSena,bicis,setBicis} = useAppContext();
 
 useEffect(() => {
 console.log("the", theme)
 }, [])
-  const [onReservas, setOnReservas] = useState(true);
-  const [nombre, setNombre] = useState("");
-  const [apellido, setApellido] = useState("");
-  const [modelo, setModelo] = useState("");
-  const [sena, setSena] = useState(0);
+  
   const inputNombreRef = useRef(null);
   useEffect(() => {
     if (!onReservas) {

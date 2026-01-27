@@ -9,11 +9,10 @@ import "../styles/reservas.css";
 import { ModalReservas } from "./ModalReservas.jsx";
 
 export const Reservas = () => {
+  const { borrarReserva, setOnModalReservas, onModalReservas, setBiciAEliminar, biciAEliminar,capitalizarPalabras, bicis, setBicis
+   } =
+    useAppContext();
 
-const {borrarReserva} = useAppContext();
-
-
-  const [bicis, setBicis] = useState([]);
   const [activeItem, setActiveItem] = useState(null);
   useEffect(() => {
     window.api.getBicis().then(setBicis);
@@ -26,6 +25,8 @@ const {borrarReserva} = useAppContext();
   return (
     <div className="articles-historial">
       <h3>Reservas</h3>
+      {onModalReservas && <ModalReservas />}
+
       <article className="historial-ventas">
         {bicis.map((bici) => (
           <div
@@ -38,7 +39,7 @@ const {borrarReserva} = useAppContext();
           >
             <div className="item-ventas-cabecera">
               <h4>
-                {bici.nombre} {bici.apellido}
+                {capitalizarPalabras(bici.nombre)} {capitalizarPalabras(bici.apellido)}
               </h4>
               <button
                 className="btn-ventas-cabecera"
@@ -53,19 +54,24 @@ const {borrarReserva} = useAppContext();
             <p className="cont-detalles-reserva">
               {" "}
               <span className="subtitle-modelo" title="Modelo">
-                {bici.modelo} 
+                {capitalizarPalabras(bici.modelo)}
               </span>
               <span title="Seña">$ {bici.sena}</span>
             </p>
             <div className="cont-botones-inferiores-reservas">
-              <CiEdit title="Editar reserva"/>
-              <FaHandshake title="Completar Compra"/>
-              <MdDeleteOutline title="Borrar Reserva" onClick={borrarReserva}/>
+              <CiEdit title="Editar reserva" />
+              <FaHandshake title="Completar Compra" />
+              <MdDeleteOutline
+                title="Borrar Reserva"
+                onClick={() => {
+                  setBiciAEliminar(bici);
+                  setOnModalReservas((prev) => !prev);
+                }}
+              />
             </div>
           </div>
         ))}
       </article>
-      <ModalReservas/>
     </div>
   );
 };

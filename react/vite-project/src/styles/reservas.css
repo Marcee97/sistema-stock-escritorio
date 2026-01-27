@@ -4,10 +4,19 @@
   min-height: 60vh;
   max-height: 65vh;
   width: 50%;
-  padding: 1em .5em;
+  padding: 1em .3em;
   font-size: 1.2em;
   background-color: #1b1b1b;
   box-shadow: 4px 12px 19px 9px #000;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.historial-ventas{
+  width: 100%;
 }
 
 .cont-item-ventas{
