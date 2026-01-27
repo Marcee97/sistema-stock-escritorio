@@ -14,10 +14,10 @@ const createWindow = () => {
   });
   // Load posible problema de direccion a HTML
 
-  win.loadURL("http://localhost:5173");
+  // win.loadURL("http://localhost:5173");
 
-  // const indexPath = path.join(__dirname, 'react','vite-project', 'dist', 'index.html')
-  // win.loadFile(indexPath)
+  const indexPath = path.join(__dirname, 'react','vite-project', 'dist', 'index.html')
+  win.loadFile(indexPath)
 };
 
 app.whenReady().then(() => {
